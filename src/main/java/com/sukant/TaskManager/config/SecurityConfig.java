@@ -9,13 +9,11 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
-        http.authorizeHttpRequests(auth->auth.
-                        requestMatchers("h2-console/**").permitAll().anyRequest().authenticated())
-                .csrf(csrf->csrf.ignoringRequestMatchers("/h2-console/**"))
-                .headers(headers->headers.frameOptions(frame->
-                        frame.disable()))
-                .formLogin(form->form.defaultSuccessUrl("/",true)
-                        .permitAll());
+      http.csrf(csrf->csrf.disable())
+              .cors(cors->{})
+              .authorizeHttpRequests(auth->auth.requestMatchers(
+                      "/api/**"
+              ).permitAll().anyRequest().permitAll());
         return http.build();
     }
 }

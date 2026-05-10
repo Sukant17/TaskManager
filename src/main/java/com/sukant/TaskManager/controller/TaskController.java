@@ -6,25 +6,34 @@ import com.sukant.TaskManager.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
-@Controller
+import java.util.List;
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/api/tasks")
+@CrossOrigin(origins = "http://localhost:3000")
 public class TaskController {
-
     @Autowired
     private TaskService taskService;
 
-    @GetMapping("/tasks")
-    public String getTask(Model model){
-        model.addAttribute("tasks",taskService.getAllTask());
-        model.addAttribute("task",new Task());
-        return "tasks";
+    @GetMapping
+    public List<Task> getTask(){
+        return taskService.getAllTask();
     }
-    @PostMapping
-    public String addTask(@ModelAttribute Task task){
+    @PostMapping("/save-tasks")
+    public Task createTask(@RequestBody Task task){
         taskService.saveTask(task);
-        return "redirect:/tasks";
+        return task;
+    }
+    @DeleteMapping("/delete/{id}")
+    public void deleteTask(@PathVariable Long id){
+        taskService.deleteTask(id);
+    }
+
+    @PutMapping("/update/{id}")
+    public Task updateTask(@PathVariable Long id, @RequestBody Task task) {
+        return taskService.updateTask(id,task);
     }
 }

@@ -6,6 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.Data;
 
+import java.time.LocalDate;
+
 @Entity
 @Data
 public class Task {
@@ -15,4 +17,6 @@ public class Task {
     private String title;
     private String description;
     private Boolean completed;
+    private String priority;
+    private LocalDate dueDate;
 }
